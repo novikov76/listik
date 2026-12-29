@@ -20,9 +20,9 @@
 #include <wchar.h>
 
 #define COUNT(x) ((int)(sizeof(x)/sizeof((x)[0])))
-typedef enum { UI_AUTO, UI_ENGLISH, UI_RUSSIAN } Language;
+typedef enum { UI_AUTO, UI_ENGLISH, UI_RUSSIAN, UI_GERMAN, UI_SPANISH, UI_CHINESE, UI_COUNT } Language;
 typedef enum {
-#define STRING(key,en,ru) TXT_##key,
+#define STRING(key,en,ru,de,es,zh) TXT_##key,
 #include "strings.inc"
 #undef STRING
     TXT_COUNT
@@ -49,7 +49,7 @@ void refreshLanguage(void);
 #define DESK_RETRY 48
 #define DESK_REFRESH 49
 #define DESK_FALLBACK 50
-#define VERSION L"0.4.0 beta"
+#define VERSION L"0.5.0 beta"
 enum ViewMode { REPLACE_ICONS, DESKTOP_ALWAYS, FLOATING };
 enum DesktopState { DESK_UNAVAILABLE, ICONS_VISIBLE, ICONS_HIDDEN };
 typedef struct {
@@ -181,5 +181,6 @@ void updateLayout(Note *n);
 void changeTextStyle(Note *n,int face,int points,BOOL apply);
 void openPrefs(Note *n);
 void initPrefs(void);
+int welcome(void);
 BOOL savePrefs(void);
 extern const WCHAR *faceNames[5];

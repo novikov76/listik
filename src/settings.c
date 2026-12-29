@@ -12,7 +12,7 @@ void initPrefs(void){
     if(GetFileAttributesW(path)==INVALID_FILE_ATTRIBUTES)return;
     #define LOAD(field,a,b) app.prefs.field=clamp((int)GetPrivateProfileIntW(L"listik",L## #field,factory.field,path),a,b)
     LOAD(mode,0,2);LOAD(color,0,5);LOAD(face,0,4);LOAD(points,9,36);
-    LOAD(radius,0,36);LOAD(opacity,45,100);LOAD(bar,0,1);LOAD(ink,0,2);LOAD(language,UI_AUTO,UI_RUSSIAN);
+    LOAD(radius,0,36);LOAD(opacity,45,100);LOAD(bar,0,1);LOAD(ink,0,2);LOAD(language,UI_AUTO,UI_COUNT-1);
     #undef LOAD
 }
 
@@ -45,6 +45,14 @@ static Note *findNote(PreferenceEdit *p){
 static void option(HWND h,int id,const WCHAR *s,int value){
     LRESULT index=SendDlgItemMessageW(h,id,CB_ADDSTRING,0,(LPARAM)s);
     SendDlgItemMessageW(h,id,CB_SETITEMDATA,index,value);
+}
+static void addLanguages(HWND h){
+    option(h,ID_LANGUAGE,TR(system),UI_AUTO);
+    option(h,ID_LANGUAGE,L"English",UI_ENGLISH);
+    option(h,ID_LANGUAGE,L"Русский",UI_RUSSIAN);
+    option(h,ID_LANGUAGE,L"Deutsch",UI_GERMAN);
+    option(h,ID_LANGUAGE,L"Español",UI_SPANISH);
+    option(h,ID_LANGUAGE,L"简体中文",UI_CHINESE);
 }
 static int valueOf(HWND h,int id){
     LRESULT i=SendDlgItemMessageW(h,id,CB_GETCURSEL,0,0);
@@ -152,9 +160,7 @@ static INT_PTR CALLBACK prefsProc(HWND h,UINT msg,WPARAM wp,LPARAM lp){
         SetDlgItemTextW(h,IDOK,TR(save));
         SetDlgItemTextW(h,IDCANCEL,TR(cancel));
         for(int i=0;i<6;i++)SetDlgItemTextW(h,ID_COLOR_FIRST+i,localized(paperNames[i]));
-        option(h,ID_LANGUAGE,TR(system),UI_AUTO);
-        option(h,ID_LANGUAGE,L"English",UI_ENGLISH);
-        option(h,ID_LANGUAGE,L"Русский",UI_RUSSIAN);
+        addLanguages(h);
         if(p->local){
             ShowWindow(GetDlgItem(h,ID_LANGUAGE_LABEL),SW_HIDE);
             ShowWindow(GetDlgItem(h,ID_LANGUAGE),SW_HIDE);
@@ -238,4 +244,57 @@ void openPrefs(Note *n){
     }
     INT_PTR result=DialogBoxParamW(app.inst,MAKEINTRESOURCEW(ID_PREFS),NULL,prefsProc,(LPARAM)&p);
     if(result==-1)warn(NULL,TR(settingsError));
+}
+
+static void welcomeLabels(HWND h){
+    int lang=valueOf(h,ID_LANGUAGE);
+    SetWindowTextW(h,translation(TXT_welcome,lang));
+    SetDlgItemTextW(h,ID_LANGUAGE_LABEL,translation(TXT_language,lang));
+    SetDlgItemTextW(h,ID_GUIDE,translation(TXT_guide,lang));
+    SetDlgItemTextW(h,ID_MOVE_GUIDE,translation(TXT_moveGuide,lang));
+    SetDlgItemTextW(h,ID_NEW_GUIDE,translation(TXT_newNote,lang));
+    SetDlgItemTextW(h,ID_MENU_GUIDE,translation(TXT_menuGuide,lang));
+    SetDlgItemTextW(h,IDOK,translation(TXT_begin,lang));
+    SetDlgItemTextW(h,IDCANCEL,translation(TXT_later,lang));
+    InvalidateRect(GetDlgItem(h,ID_DEMO),NULL,TRUE);
+}
+
+static INT_PTR CALLBACK welcomeProc(HWND h,UINT msg,WPARAM wp,LPARAM lp){
+    if(msg==WM_INITDIALOG){
+        addLanguages(h);selectValue(h,ID_LANGUAGE,app.prefs.language);
+        welcomeLabels(h);return TRUE;
+    }
+    if(msg==WM_DRAWITEM && wp==ID_DEMO){
+        DRAWITEMSTRUCT *item=(DRAWITEMSTRUCT*)lp;
+        HDC dc=item->hDC;
+        RECT r=item->rcItem;
+        int dpi=GetDpiForWindow(h);
+        FillRect(dc,&r,GetSysColorBrush(COLOR_3DFACE));
+        InflateRect(&r,-2,-2);
+        fill(dc,r,RGB(26,39,65),px(16,dpi));
+        int size=px(34,dpi);
+        DrawIconEx(dc,px(16,dpi),(r.bottom-size)/2,app.icon,size,size,0,NULL,DI_NORMAL);
+        r.left+=px(62,dpi);
+        const WCHAR *headline=translation(TXT_greeting,valueOf(h,ID_LANGUAGE));
+        HFONT f=font(UI,px(19,dpi),600);
+        label(dc,f,r,headline,RGB(255,244,181),DT_LEFT);
+        DeleteObject(f);return TRUE;
+    }
+    if(msg==WM_COMMAND && LOWORD(wp)==ID_LANGUAGE && HIWORD(wp)==CBN_SELCHANGE){
+        welcomeLabels(h);return TRUE;
+    }
+    if(msg==WM_CLOSE || (msg==WM_COMMAND && (LOWORD(wp)==IDOK || LOWORD(wp)==IDCANCEL))){
+        app.prefs.language=valueOf(h,ID_LANGUAGE);
+        if(!savePrefs())warn(h,TR(savePrefsError));
+        refreshLanguage();
+        EndDialog(h,msg==WM_CLOSE?IDCANCEL:LOWORD(wp));return TRUE;
+    }
+    return FALSE;
+}
+
+// Only called on interactive launches with an empty note store.
+int welcome(void){
+    WCHAR path[CAP];wsprintfW(path,L"%s\\settings.ini",app.root);
+    if(GetFileAttributesW(path)!=INVALID_FILE_ATTRIBUTES)return 0;
+    return (int)DialogBoxParamW(app.inst,MAKEINTRESOURCEW(ID_WELCOME),NULL,welcomeProc,0);
 }

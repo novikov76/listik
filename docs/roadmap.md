@@ -1,8 +1,9 @@
 # Listik roadmap
 
-## 0.4.0 beta · available for testing
+## 0.5.0 beta · available for testing
 
-- English, Russian and automatic language selection. Switch without restarting.
+- A first-run guide with a language picker and quick capture.
+- English, Russian, German, Spanish, Simplified Chinese and automatic language selection. Switch without restarting.
 - Resizing commits the paper with its dimensions. Rounded corners and controls use antialiasing.
 - Explorer's optional New → Note command opens the editor directly.
 - A rendering fix restores paper and text after moving a note into the desktop window.

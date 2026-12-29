@@ -5,32 +5,38 @@
 <h1 align="center">Listik · Sticky notes for Windows</h1>
 
 <p align="center">
-  <strong><a href="https://github.com/novikov76/listik/releases/download/v0.4.0/Listik-0.4.0-win64.zip">Download for Windows x64 ↓</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/novikov76/listik/releases/tag/v0.4.0">Release notes</a>
+  <strong><a href="https://raw.githubusercontent.com/novikov76/listik/main/downloads/Listik-0.5.0-win64.zip">Download for Windows x64 ↓</a></strong>
+  &nbsp; · &nbsp; <a href="CHANGELOG.md">Release notes</a>
   &nbsp; · &nbsp; <a href="#a-visual-tour">Screenshots</a>
   &nbsp; · &nbsp; <a href="README.ru.md">Russian guide</a>
 </p>
 
 **One checkbox turns your desktop into a pinboard.** Right-click your Windows desktop and uncheck **View → Show desktop icons**. Your notes appear where you left them. Bring the icons back and the notes step out of the way. Your files stay put, and notes you closed by hand stay closed.
 
-Listik is a **132 KiB** native Windows app written in C. It runs from a folder, works offline and saves your notes as local files. No installer or account required.
+Listik is a **157 KiB** native Windows app written in C. It runs from a folder, works offline and saves your notes as local files. No installer or account required.
 
-![Illustration of the same workspace with desktop icons turned on and with two notes visible after turning them off](docs/switch.png)
+![Listik demo. Turning off Show desktop icons reveals two sticky notes. Turning it back on restores the icons.](docs/demo.gif)
+
+[Still comparison](docs/switch.png) · [MIT license](LICENSE) · English · Русский · Deutsch · Español · 简体中文
 
 ## Your first note
 
-1. [Download the ZIP](https://github.com/novikov76/listik/releases/download/v0.4.0/Listik-0.4.0-win64.zip), extract it to a folder you want to keep and run `Listik.exe`.
-2. Turn off **View → Show desktop icons** in the desktop context menu. A blank sheet appears on first use. Click it and start typing.
+1. [Download the ZIP](https://raw.githubusercontent.com/novikov76/listik/main/downloads/Listik-0.5.0-win64.zip), extract it to a folder you want to keep and run `Listik.exe`.
+2. Choose a language and click **Write my first note**. If your icons are visible, Listik opens a quick editor. Write a reminder and press **Ctrl+W** to finish. Right-click the desktop and uncheck **View → Show desktop icons** to see it again.
 3. Drag the top edge to move it. Pull the bottom-right corner to resize it. Open another note with **Ctrl+Alt+N**.
 4. To get back a closed note, press **Ctrl+Alt+M**, choose **Notes** and pick its first line.
 
-> **0.4.0 beta** · The Windows executable is unsigned. [Backup download and SHA-256 checksums](CHANGELOG.md) · [Build from source](#build-and-test)
+> **0.5.0 beta** · The Windows executable is unsigned. [SHA-256 checksums and release notes](CHANGELOG.md) · [Build from source](#build-and-test)
+
+**First launch** · Choose **Maybe later** to leave Listik in the tray. Right-click its tray icon to open the menu. Existing notes or saved preferences skip the welcome screen.
+
+<img src="docs/welcome.png" alt="The welcome screen with the language picker, keyboard shortcuts and first note button" width="510">
 
 ## Switch languages
 
-Press **Ctrl+Alt+M → Listik settings → Language**. Choose **English**, **Russian** or **Follow Windows**, then click **Save**. Menus, tooltips and open sheets switch languages immediately. Your notes keep their original text and formatting.
+Press **Ctrl+Alt+M → Listik settings → Language**. Choose **English**, **Русский**, **Deutsch**, **Español**, **简体中文** or **Follow Windows**, then click **Save**. Menus, tooltips and open sheets switch languages immediately. Your notes keep their original text and formatting.
 
-Follow Windows uses Russian on Russian-language systems and English everywhere else.
+Follow Windows uses the Windows display language when supported and English otherwise. Chinese uses simplified characters.
 
 ## A visual tour
 
@@ -82,7 +88,7 @@ Right-click the tray icon or press **Ctrl+Alt+M**. **New** opens the creation me
 | :---: | :---: |
 | ![Listik's own creation menu and a yellow note](docs/listik.png) | ![Notes menu with three colored entries including a hidden note](docs/library.png) |
 
-*The examples use the app's own renderer with sample text on an illustrated desktop. The side-by-side icon comparison illustrates the default mode.*
+*The examples use the app's own renderer with sample text on an illustrated desktop. The animation illustrates the Windows checkbox and the default mode.*
 
 ## Your files
 
@@ -106,7 +112,7 @@ On Windows x64, put Zig 0.14.1 on `PATH` or set `ZIG` to the full path of `zig.e
 build.bat test
 ```
 
-The test suite includes switching languages, reloading the saved preference and checking that note text and selections survive a switch. UI translations live in [src/strings.inc](src/strings.inc).
+The test suite includes the welcome screen, all five translations, switching languages, reloading the saved preference and checking that note text and selections survive a switch. UI translations live in [src/strings.inc](src/strings.inc).
 
 The build produces `build\Listik.exe`. Tests use isolated data and a simulated desktop. Look for `report.txt` and sample renders in `build\test-*`. Run `build.bat` alone to skip the tests. The alternative CMake project for MSVC is unverified.
 

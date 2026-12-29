@@ -19,3 +19,8 @@
 #define ID_OPACITY_LABEL 244
 #define ID_COLOR_FIRST 230
 #define ID_INHERIT 240
+#define ID_WELCOME 250
+#define ID_GUIDE 251
+#define ID_MOVE_GUIDE 252
+#define ID_MENU_GUIDE 253
+#define ID_NEW_GUIDE 254

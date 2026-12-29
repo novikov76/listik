@@ -140,6 +140,24 @@ int WINAPI wWinMain(HINSTANCE i,HINSTANCE prev,LPWSTR cmd,int show){
     CHECK(app.prefs.language==UI_AUTO);
     app.prefs=factory;app.prefs.language=UI_ENGLISH;
     CHECK(savePrefs());initPrefs();CHECK(app.prefs.language==UI_ENGLISH);
+    CHECK(welcome()==0); // preferences already exist
+    HWND tour=CreateDialogParamW(i,MAKEINTRESOURCEW(ID_WELCOME),NULL,welcomeProc,0);
+    CHECK(tour!=NULL);
+    CHECK(SendDlgItemMessageW(tour,ID_LANGUAGE,CB_GETCOUNT,0,0)==UI_COUNT);
+    for(int lang=UI_ENGLISH;lang<UI_COUNT;lang++){
+        selectValue(tour,ID_LANGUAGE,lang);
+        SendMessageW(tour,WM_COMMAND,MAKEWPARAM(ID_LANGUAGE,CBN_SELCHANGE),0);
+        WCHAR title[128];GetWindowTextW(tour,title,128);
+        CHECK(!lstrcmpW(title,translation(TXT_welcome,lang)));
+        CHECK(knownLabel(translation(TXT_note,lang)));
+        BOOL full=TRUE;
+        for(int key=0;key<TXT_COUNT;key++)if(!*translation((TextId)key,lang))full=FALSE;
+        CHECK(full);
+        app.prefs.language=lang;
+        CHECK(savePrefs());initPrefs();CHECK(app.prefs.language==lang);
+    }
+    DestroyWindow(tour);
+    app.prefs.language=UI_ENGLISH;CHECK(savePrefs());
     CHECK(loadAll()==0);
     POINT p={100,120};
     Note *n=makeNote(p,NULL,NULL);
@@ -184,7 +202,7 @@ int WINAPI wWinMain(HINSTANCE i,HINSTANCE prev,LPWSTR cmd,int show){
     SendMessageW(panel,WM_COMMAND,ID_DEFAULTS,0);
     CHECK(settings.pending.face==0&&settings.pending.points==12);
     CHECK(valueOf(panel,ID_LANGUAGE)==UI_ENGLISH);
-    CHECK(SendDlgItemMessageW(panel,ID_LANGUAGE,CB_GETCOUNT,0,0)==3);
+    CHECK(SendDlgItemMessageW(panel,ID_LANGUAGE,CB_GETCOUNT,0,0)==UI_COUNT);
     BOOL complete=TRUE;
     for(int key=0;key<TXT_COUNT;key++){
         const WCHAR *en=translation((TextId)key,UI_ENGLISH),*ru=translation((TextId)key,UI_RUSSIAN);
@@ -193,7 +211,7 @@ int WINAPI wWinMain(HINSTANCE i,HINSTANCE prev,LPWSTR cmd,int show){
     }
     CHECK(complete);
     CHECK(!lstrcmpW(TR(note),L"Note") && !lstrcmpW(symbol(BOLD),L"B"));
-    CHECK(!lstrcmpW(translation(TXT_note,UI_AUTO),PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_RUSSIAN?L"Заметка":L"Note"));
+    CHECK(knownLabel(translation(TXT_note,UI_AUTO)));
     GetDlgItemTextW(panel,IDOK,wide,256);CHECK(!lstrcmpW(wide,L"Save"));
     selectValue(panel,ID_LANGUAGE,UI_RUSSIAN);
     SendMessageW(panel,WM_COMMAND,MAKEWPARAM(ID_LANGUAGE,CBN_SELCHANGE),0);

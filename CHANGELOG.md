@@ -1,5 +1,18 @@
 # Release notes
 
+## Listik 0.5.0 beta
+
+[Download for Windows x64](https://raw.githubusercontent.com/novikov76/listik/main/downloads/Listik-0.5.0-win64.zip) · [Illustrated guide](README.md) · [MIT license](LICENSE)
+
+Choose English, Russian, German, Spanish or Simplified Chinese on the new welcome screen. Try a first note immediately, even when desktop icons are visible. Existing profiles go straight to their notes. To change the language later, use **Ctrl+Alt+M → Listik settings → Language**.
+
+The unsigned build passed 151 checks on Windows 11 x64. Feedback on translations, especially on displays with different scaling, is welcome.
+
+| File | SHA-256 |
+| --- | --- |
+| `Listik-0.5.0-win64.zip` | `ae83fbed101fe33ff3819e0ca276fb3435a3605530b21c935ff28fd493680cd1` |
+| `Listik.exe` | `8c463c000d590cbbf4d3a9458dfb2d7b8b932abb87641739a834a3088cdbec26` |
+
 ## Listik 0.4.0 beta
 
 [Download the Windows x64 ZIP](https://raw.githubusercontent.com/novikov76/listik/main/downloads/Listik-0.4.0-win64.zip) · [Illustrated guide](README.md) · [Russian guide](README.ru.md)

@@ -47,8 +47,9 @@ static BOOL occupied(const WCHAR *key,const WCHAR *name,const WCHAR *expected){
     return result!=ERROR_SUCCESS||lstrcmpiW(data,expected)!=0;
 }
 static BOOL knownLabel(const WCHAR *name){
-    return !lstrcmpW(name,translation(TXT_note,UI_RUSSIAN)) ||
-           !lstrcmpW(name,translation(TXT_note,UI_ENGLISH));
+    for(int i=UI_ENGLISH;i<UI_COUNT;i++)
+        if(!lstrcmpW(name,translation(TXT_note,i)))return TRUE;
+    return FALSE;
 }
 BOOL updateShellLabel(void){
     // Only the owner of the enabled command may rename its own New entry.

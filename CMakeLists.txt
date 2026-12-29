@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(Listik VERSION 0.4.0 LANGUAGES C RC)
+project(Listik VERSION 0.5.0 LANGUAGES C RC)
 if(NOT WIN32)
     message(FATAL_ERROR "Listik requires Windows 10 or 11.")
 endif()

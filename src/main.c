@@ -2,16 +2,23 @@
 #include <shellscalingapi.h>
 
 App app;
-static const WCHAR *const translations[TXT_COUNT][2]={
-#define STRING(key,en,ru) {L##en,L##ru},
+static const WCHAR *const translations[TXT_COUNT][UI_COUNT-1]={
+#define STRING(key,en,ru,de,es,zh) {L##en,L##ru,L##de,L##es,L##zh},
 #include "strings.inc"
 #undef STRING
 };
 
 const WCHAR *translation(TextId id,int language){
-    if(language==UI_AUTO)
-        language=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_RUSSIAN?UI_RUSSIAN:UI_ENGLISH;
-    return translations[id][language==UI_RUSSIAN];
+    if(language==UI_AUTO){
+        switch(PRIMARYLANGID(GetUserDefaultUILanguage())){
+        case LANG_RUSSIAN: language=UI_RUSSIAN;break;
+        case LANG_GERMAN: language=UI_GERMAN;break;
+        case LANG_SPANISH: language=UI_SPANISH;break;
+        case LANG_CHINESE: language=UI_CHINESE;break;
+        default: language=UI_ENGLISH;break;
+        }
+    }
+    return translations[id][language>UI_AUTO&&language<UI_COUNT?language-1:0];
 }
 const WCHAR *localized(TextId id){
     return translation(id,app.prefs.language);
@@ -208,7 +215,11 @@ start:
         else {app.desk.pendingPoint=p;app.desk.pendingCreate=TRUE;}
     }
     else if(!startup){
-        if(!existing)openAtCursor(FALSE);
+        if(!existing){
+            int choice=welcome();
+            if(choice==IDOK)newFromExplorer();
+            else if(choice!=IDCANCEL)openAtCursor(FALSE);
+        }
         else{
             Note *first=app.notes;
             while(first&&first->hidden)first=first->next;
