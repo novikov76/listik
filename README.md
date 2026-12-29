@@ -5,8 +5,8 @@
 <h1 align="center">Listik · Sticky notes for Windows</h1>
 
 <p align="center">
-  <strong><a href="https://raw.githubusercontent.com/novikov76/listik/main/downloads/Listik-0.4.0-win64.zip">Download for Windows x64 ↓</a></strong>
-  &nbsp; · &nbsp; <a href="CHANGELOG.md">Release notes</a>
+  <strong><a href="https://github.com/novikov76/listik/releases/download/v0.4.0/Listik-0.4.0-win64.zip">Download for Windows x64 ↓</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/novikov76/listik/releases/tag/v0.4.0">Release notes</a>
   &nbsp; · &nbsp; <a href="#a-visual-tour">Screenshots</a>
   &nbsp; · &nbsp; <a href="README.ru.md">Russian guide</a>
 </p>
@@ -19,12 +19,12 @@ Listik is a **132 KiB** native Windows app written in C. It runs from a folder, 
 
 ## Your first note
 
-1. [Download the ZIP](https://raw.githubusercontent.com/novikov76/listik/main/downloads/Listik-0.4.0-win64.zip), extract it to a folder you want to keep and run `Listik.exe`.
+1. [Download the ZIP](https://github.com/novikov76/listik/releases/download/v0.4.0/Listik-0.4.0-win64.zip), extract it to a folder you want to keep and run `Listik.exe`.
 2. Turn off **View → Show desktop icons** in the desktop context menu. A blank sheet appears on first use. Click it and start typing.
 3. Drag the top edge to move it. Pull the bottom-right corner to resize it. Open another note with **Ctrl+Alt+N**.
 4. To get back a closed note, press **Ctrl+Alt+M**, choose **Notes** and pick its first line.
 
-> **0.4.0 beta** · The Windows executable is unsigned. [Build it yourself](#build-and-test) if you prefer.
+> **0.4.0 beta** · The Windows executable is unsigned. [Backup download and SHA-256 checksums](CHANGELOG.md) · [Build from source](#build-and-test)
 
 ## Switch languages
 
