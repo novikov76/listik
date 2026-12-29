@@ -1,0 +1,29 @@
+# Local application state
+/data/
+/notes/
+/trash/
+/portable.txt
+*.listik
+*.rtf
+*.ini
+*.tmp
+# Local builds and test captures
+/build/
+/build-*/
+/out/
+/zig-out/
+/.zig-cache/
+/.vs/
+*.exe
+*.obj
+*.res
+*.pdb
+*.ilk
+*.bmp
+*.log
+*.zip
+# Local files
+Thumbs.db
+[Dd]esktop.ini
+/.env
+/.env.*
